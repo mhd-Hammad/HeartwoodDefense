@@ -1,0 +1,51 @@
+# Normalize line endings in the repository, check out native on each machine.
+* text=auto
+
+# Unity serialized text assets - force LF so diffs and merges stay sane.
+*.unity        text eol=lf
+*.prefab       text eol=lf
+*.asset        text eol=lf
+*.mat          text eol=lf
+*.meta         text eol=lf
+*.anim         text eol=lf
+*.controller   text eol=lf
+*.physicMaterial text eol=lf
+*.inputactions text eol=lf
+
+# Source and docs
+*.cs           text diff=csharp
+*.shader       text
+*.cginc        text
+*.hlsl         text
+*.gradle       text
+*.properties   text
+*.xml          text
+*.json         text
+*.md           text
+*.txt          text
+
+# Binary - never diff or normalize these
+*.fbx          binary
+*.obj          binary
+*.blend        binary
+*.png          binary
+*.jpg          binary
+*.jpeg         binary
+*.tga          binary
+*.psd          binary
+*.exr          binary
+*.hdr          binary
+*.wav          binary
+*.mp3          binary
+*.ogg          binary
+*.ttf          binary
+*.otf          binary
+*.dll          binary
+*.so           binary
+*.a            binary
+*.aar          binary
+*.srcaar       binary
+*.jar          binary
+*.apk          binary
+*.aab          binary
+*.unitypackage binary
