@@ -1,0 +1,11 @@
+﻿Sound effects in this folder are Creative Commons CC0 1.0 (public domain).
+No attribution is required; credit is appreciated.
+
+Sourced via the Open Game SFX Index, an independent CC0 catalogue:
+  https://github.com/Mcamento8/open-game-sfx-index
+
+Upstream authors and packs:
+  Kenney (kenney.nl)      - impact-sounds, interface-sounds, rpg-audio
+  OpenGameArt contributors - oga-battle, oga-rpg-pack, oga-levelup-powerup
+
+Every file was verified against the catalogue's published SHA-256 on download.
