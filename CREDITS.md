@@ -1,7 +1,14 @@
 # Credits and licences
 
-The game's own code is MIT licensed (see [LICENSE](LICENSE)). Everything below is
-third-party work bundled in this repository under its own terms.
+## What the MIT licence covers
+
+The [MIT licence](LICENSE) covers Heartwood Defense's own source code and
+configuration — everything under `Assets/Scripts`, `Assets/Editor`,
+`Assets/Prefabs`, `Assets/Scenes`, `Assets/Materials`, `Assets/Animations`,
+`Assets/Art` and `ProjectSettings`.
+
+Third-party art, audio, fonts and SDKs bundled in this repository keep their own
+licences. They are listed below, pack by pack.
 
 ## 3D art
 
