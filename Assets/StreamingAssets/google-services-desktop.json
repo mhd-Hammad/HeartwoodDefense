@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "564604786749",
+    "project_id": "heartwood-defense",
+    "storage_bucket": "heartwood-defense.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:564604786749:android:593f56f6c941d362f37254",
+        "android_client_info": {
+          "package_name": "com.hammad.heartwooddefense"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzt7X7ar4nmtg9NU6M5EqU4yOKh5SpEf8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
