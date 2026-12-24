@@ -1,8 +1,8 @@
 # Heartwood Defense
 
 A low-poly 3D tower defense game for Android, built in Unity 6. Skeletons march a
-forest path toward your camp, you spend gold on towers to stop them, and your best
-run goes up on a global leaderboard.
+forest road toward the Heartwood, you spend gold on towers to stop them, and your
+best run goes up on a global leaderboard.
 
 ![Main menu](Screenshots/01-main-menu.png)
 
@@ -20,21 +20,35 @@ a debug key, so Android will warn you about installing from an unknown source.
 
 ## Gameplay
 
-You start each level with **220 gold** and **100 camp health**. Six waves of skeletons
-follow a fixed path from their spawn gate to your camp. Every skeleton that reaches
-the camp costs you health; losing all of it ends the run. Kills pay gold, and gold
-buys more towers.
+Waves of skeletons march along a road towards the **Heartwood**, the magic tree you
+have to protect. You start each level with **220 gold** and the Heartwood at **100
+health**. Every skeleton that reaches it takes a bite out of that health, and the
+level is lost when it hits zero. Kills pay gold, gold buys towers.
 
-Build plots sit along the path, marked with signposts. Tap one to open a radial menu
-and pick a tower. Level 2 stays locked until you win Level 1.
+Build plots sit beside the road, marked with signposts. Tap one to open the build
+ring and pick a tower. Level 2 stays locked until you win Level 1.
+
+| Level | Roads | Waves | Enemies |
+| --- | --- | --- | --- |
+| Level 1 | 1 | 5 | 82 |
+| Level 2 | 2 | 8 | 138 |
+
+The last wave of each level brings a boss — one at the end of Level 1, two at the end
+of Level 2. Any enemy with 700 or more health counts as a boss and is held back until
+the end of its wave.
 
 ### Towers
 
 | Tower | Projectile | Role |
 | --- | --- | --- |
-| Archer | Arrow | Cheap, fast single-target damage |
-| Mage | Bolt | Pierces armour |
-| Artillery | Boulder | Slow, heavy, splash damage |
+| Archer | Arrow | Fast shots, long range |
+| Mage | Bolt | Magic ignores armour |
+| Artillery | Boulder | Splash hits groups |
+
+Armour takes a flat bite out of every hit — damage dealt is the greater of 1 and
+`damage - armour`. Mage bolts ignore armour entirely, which makes the Mage the answer
+to Brutes and bosses. Artillery boulders damage everything within 2.6 units of where
+they land.
 
 Each tower is tuned on six axes: gold cost, damage, range, shots per second, splash
 radius and armour piercing. The base tower costs 70 gold and fires 1.1 shots per
@@ -42,17 +56,26 @@ second for 9 damage at 11 units of range; each prefab adjusts from there.
 
 ### Enemies
 
-Four skeleton types — Grunt, Scout, Brute, and a Boss Brute with 700 health that
-closes out the final wave.
+Four skeleton types — Scout, Grunt, Brute, and a bronze-armoured Boss.
+
+### Score
+
+```
+score = health left x 20  +  enemies defeated x 10  +  seconds saved x 5
+```
+
+Tap the skull marker over the enemy gate to call the next wave early. Every second
+of countdown you skip is banked as "seconds saved" and pays into your score. Your
+best score per level is kept on the phone; the total across both levels is what goes
+to the online leaderboard.
 
 ### Quality of life
 
-- Hint bubbles walk first-time players through placing a tower
-- A leak warning fires when an enemy is about to reach the camp
+- Hint bubbles walk first-time players through placing a tower and calling wave 1
+- A leak warning pops when an enemy gets through, sized by the damage it did
 - Gold reward popups show what each kill paid
 - Pinch or scroll to zoom the camera
 - Pause, sound toggle, and an instructions screen
-- Clearing a wave early banks the leftover time
 
 ## Screenshots
 
@@ -61,16 +84,19 @@ closes out the final wave.
 | ![Level 1 build menu](Screenshots/02-level01-build-menu.png) | ![Level 2 build menu](Screenshots/05-level02-build-menu.png) |
 | ![Level 1 battle](Screenshots/03-level01-battle.png) | ![Level 2 battle](Screenshots/06-level02-battle.png) |
 
-Level 1 runs along an open S-curve. Level 2 wraps the path into a loop, so towers
-placed inside the ring cover two lanes at once.
+Level 1 runs a single road along an open S-curve. Level 2 splits into two roads, so a
+tower placed between them can cover both at once — and a gap in your coverage leaks
+from two directions instead of one.
 
 ![Towers firing on level 1](Screenshots/04-level01-towers.png)
 
 ## Online leaderboard
 
-Scores are written to Cloud Firestore through the Firebase Unity SDK, with anonymous
-authentication so nobody has to sign up. The main menu shows your best total across
-both levels, and the leaderboard screen lists the global top scores.
+Scores are written to Cloud Firestore through the Firebase Unity SDK 14.3.0, using
+anonymous authentication so nobody has to sign up. The anonymous user is remembered
+on the device, so a returning player keeps the same leaderboard row instead of
+filling the board with duplicates. The main menu shows your best total across both
+levels, and the leaderboard screen lists the global top scores.
 
 If you fork this, point it at your own Firebase project: replace
 `Assets/google-services.json` and `Assets/StreamingAssets/google-services-desktop.json`
